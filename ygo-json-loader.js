@@ -195,6 +195,7 @@ export { default as setname_table } from './data/setname.json' with { type: 'jso
 export { default as pack_list } from './pack/pack_list.json' with { type: 'json' };
 export { default as genesys_point } from './data/genesys_point.json' with { type: 'json' };
 export { default as extra_setcodes } from './data/extra_setcodes.json' with { type: 'json' };
+export { default as mention_list } from './data/mention_list.json' with { type: 'json' };
 
 export {
 	md_card_list,

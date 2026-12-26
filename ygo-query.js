@@ -4,7 +4,7 @@ import { writeFile } from 'node:fs/promises';
 import { DatabaseSync } from 'node:sqlite';
 import { gunzipSync } from 'node:zlib';
 import { ltable_ocg, ltable_tcg, ltable_md, pack_list, pre_release, genesys_point, setname_table, load_name_table } from './ygo-json-loader.js';
-import { language_pack, official_name, cid_table, name_table } from './ygo-json-loader.js';
+import { language_pack, official_name, cid_table, name_table, mention_list } from './ygo-json-loader.js';
 import { escape_wildcard, zh_collator, zh_compare } from './ygo-utility.js';
 import { fetch_binary } from './ygo-fetch.js';
 import { card_types, monster_types, link_markers, rarity, CID_BLACK_LUSTER_SOLDIER, spell_types, trap_types, marker_char } from "./ygo-constant.js";
@@ -272,16 +272,22 @@ function generate_condition(params) {
 	if (Number.isSafeInteger(params.mention)) {
 		const tw_name = get_db_name(params.mention);
 		if (tw_name) {
-			if (Object.hasOwn(setname_table, tw_name)) {
-				segments.push(`${effect_filter} AND description REGEXP $mention`);
-				arg.$mention = `「${RegExp.escape(tw_name)}」(?!怪|魔|陷|卡|融合怪獸|同步怪獸|超量怪獸|連結怪獸|儀式怪獸|靈擺怪獸|通常|永續|裝備|速攻|儀式魔法|場地|反擊)`;
-			}
-			else {
-				segments.push(`${effect_filter} AND description LIKE $mention ESCAPE '$'`);
-				arg.$mention = `%「${escape_wildcard(tw_name)}」%`;
-			}
+			segments.push(effect_filter);
 			arg.$normal = monster_types.TYPE_NORMAL;
 			arg.$pendulum = monster_types.TYPE_PENDULUM;
+			if (Object.hasOwn(setname_table, tw_name)) {
+				if (Object.hasOwn(mention_list, params.mention)) {
+					segments.push("AND id IN (SELECT value FROM json_each($mention_list))");
+					arg.$mention_list = JSON.stringify(mention_list[params.mention] );
+				}
+				else {
+					segments.push("AND FALSE");
+				}
+			}
+			else {
+				segments.push("AND description LIKE $mention ESCAPE '$'");
+				arg.$mention = `%「${escape_wildcard(tw_name)}」%`;
+			}
 		}
 		else {
 			segments.push("AND FALSE");
