@@ -27,12 +27,12 @@
   "author": "salix5",
   "license": "MIT",
   "dependencies": {
-    "discord.js": "^14.28.1"
+    "discord.js": "^14.29.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@types/node": "^26.6.11",
-    "eslint": "^10.16.0",
-    "globals": "^17.15.0"
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1"
   }
 }
