@@ -188,6 +188,18 @@ export function load_name_table(db) {
 	}
 }
 
+export function print_md_link(cid) {
+	if (!Number.isSafeInteger(cid)) {
+		return "";
+	}
+	const card_name = name_table['en'][cid] ?? md_table['en'][cid];
+	if (!card_name) {
+		return "";
+	}
+	const path_name = card_name.replaceAll(" ", "_");
+	return `https://yugipedia.com/wiki/${path_name}_(Master_Duel)`;
+}
+
 export { default as ltable_ocg } from './data/lflist.json' with { type: 'json' };
 export { default as ltable_tcg } from './data/lflist_tcg.json' with { type: 'json' };
 export { default as ltable_md } from './data/lflist_md.json' with { type: 'json' };

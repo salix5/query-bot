@@ -1,6 +1,6 @@
 import { ActionRowBuilder, ButtonBuilder, ButtonStyle, Collection, MessageFlags } from 'discord.js';
 import { fetch_card_text } from './ygo-fetch.js';
-import { get_pack_name, official_name } from './ygo-json-loader.js';
+import { get_pack_name, official_name, print_md_link } from './ygo-json-loader.js';
 import { get_card, get_request_locale, get_seventh_xyz, print_card } from './ygo-query.js';
 import { print_db_link, print_qa_link } from './ygo-utility.js';
 import { choice_table } from './autocomplete.js';
@@ -51,12 +51,19 @@ export function create_reply(card, locale) {
 				.setURL(print_qa_link(card.cid));
 			row_db.addComponents(button2);
 		}
+		if (card.data.md_rarity) {
+			const button = new ButtonBuilder()
+				.setStyle(ButtonStyle.Link)
+				.setLabel('MD')
+				.setURL(`${print_md_link(card.cid)}#Other_languages`);
+			row_db.addComponents(button);
+		}
 		if (seventh_list.length) {
-			const button3 = new ButtonBuilder()
+			const button = new ButtonBuilder()
 				.setStyle(ButtonStyle.Primary)
 				.setLabel('七皇')
 				.setCustomId(`${request_locale},${card.id}`);
-			row_db.addComponents(button3);
+			row_db.addComponents(button);
 		}
 		msg.components.push(row_db);
 	}
